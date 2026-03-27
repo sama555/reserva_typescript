@@ -1,0 +1,34 @@
+services:
+  # Servicio de Base de Datos
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: api
+      MYSQL_ROOT_PASSWORD: ${PASSROOT}
+      MYSQL_USER: user_ts
+      MYSQL_PASSWORD: ${PASSUSER}
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_reservas:/var/lib/mysql
+
+  # Servicio de la API Node.js
+  app:
+    build: .
+    container_name: express_api
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      # ¡OJO! El host no es "localhost", es el nombre del servicio: "db"
+      DB_HOST: db
+      DB_USER: user_ts
+      DB_PASSWORD: ${PASSUSER}
+      DB_NAME: api
+    depends_on:
+      - db
+
+volumes:
+  db_reservas:

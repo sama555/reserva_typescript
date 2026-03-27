@@ -1,0 +1,13 @@
+# Dependencias
+node_modules/
+
+# Archivos compilados (JavaScript generado)
+dist/
+
+# Variables de entorno (¡Contiene tus contraseñas de DB!)
+.env
+
+# Logs y archivos temporales
+npm-debug.log*
+yarn-error.log*
+.DS_Store
